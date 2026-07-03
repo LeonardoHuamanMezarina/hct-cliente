@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: be-student
+  namespace: student-be-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: be-student
+  template:
+    metadata:
+      labels:
+        app: be-student
+    spec:
+      containers:
+        - name: be-student
+          image: logan695/test-be:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_R2DBC_URL
+              value: r2dbc:postgresql://aws-1-us-east-2.pooler.supabase.com:5432/postgres
+            - name: SPRING_R2DBC_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: student-db-secret
+                  key: db-username
+            - name: SPRING_R2DBC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: student-db-secret
+                  key: db-password
+            - name: SPRING_SQL_INIT_MODE
+              value: always

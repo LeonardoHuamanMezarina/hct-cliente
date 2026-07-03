@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fe-student
+  namespace: student-fe-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fe-student
+  template:
+    metadata:
+      labels:
+        app: fe-student
+    spec:
+      containers:
+        - name: fe-student
+          image: logan695/test-fe:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080

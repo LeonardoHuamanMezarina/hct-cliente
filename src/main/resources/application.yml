@@ -1,0 +1,13 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: ms-cliente
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:aws-1-us-east-2.pooler.supabase.com}:${DB_PORT:6543}/${DB_NAME:postgres}?sslMode=${DB_SSL_MODE:require}
+    username: ${SPRING_R2DBC_USERNAME:postgres.jrqfwboulvqyzcbmhvma}
+    password: ${SPRING_R2DBC_PASSWORD:fmnf6OiAygK4wKNM}
+  sql:
+    init:
+      mode: always
+
